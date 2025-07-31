@@ -24,6 +24,9 @@ const UseEffectLayoutApp = () => {
             the greatest person in the world!
         </div>
     );
+
+    
 };
 
 export default UseEffectLayoutApp;
+
