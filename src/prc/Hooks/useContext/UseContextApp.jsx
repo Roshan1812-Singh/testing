@@ -1,22 +1,29 @@
-// TodoContext.js
-import React, { createContext, useState }
-    from 'react';
-const TodoContext = createContext();
-const TodoProvider = ({ children }) => {
-    const [todos, setTodos] = useState([]);
-    const addTodo = (text) => {
-        setTodos([...todos, { text, id: Date.now() }]);
+import React, { createContext, useContext, useState } from "react";
+
+const ThemeContext = createContext();
+
+function UseContextApp() {
+    const [theme, setTheme] = useState("light");
+
+    const toggleTheme = () => {
+        setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
     };
-    const removeTodo = (id) => {
-        setTodos(todos.filter((todo) => todo.id !== id));
-    };
+
     return (
-        <TodoContext.Provider value={{
-            todos,
-            addTodo, removeTodo
-        }}>
-            {children}
-        </TodoContext.Provider>
+        <ThemeContext.Provider value={theme}>
+            <div>
+                <h1>Current Theme: {theme}</h1>
+                <button onClick={toggleTheme}>Toggle Theme</button>
+                <ThemeDisplay />
+            </div>
+        </ThemeContext.Provider>
     );
-};
-export { TodoProvider, TodoContext };
+}
+
+function ThemeDisplay() {
+    const theme = useContext(ThemeContext);
+
+    return <h2>Theme from Context: {theme}</h2>;
+}
+
+export default UseContextApp;

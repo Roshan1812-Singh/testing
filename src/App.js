@@ -1,5 +1,7 @@
 import './App.css';
-import UseEffectLayoutApp from './prc/Hooks/useLayoutEffect/UseEffectLayoutApp';
+import UseInsertion from './prc/Hooks/effectHooks/UseInsertionEffect';
+// import HookCounter from './prc/Hooks/effectHooks/UseEffectApp';
+// import UseLayoutEffect from './prc/Hooks/effectHooks/UseLayoutEffect';
 // import UseCallbackHook from './prc/Hooks/useCallback/UseCallbackApp';
 // import { UserReference } from './prc/Hooks/useRef/UseReference';
 // import UseContextApp from './prc/Hooks/useContext/UseContextApp';
@@ -20,7 +22,9 @@ function App() {
       {/* <UseContextApp /> */}
       {/* <UserReference /> */}
       {/* <UseCallbackHook /> */}
-      <UseEffectLayoutApp />
+      {/* <HookCounter /> */}
+      {/* <UseLayoutEffect /> */}
+      <UseInsertion />
     </>
   );
 }
